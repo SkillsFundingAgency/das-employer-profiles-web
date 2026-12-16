@@ -55,7 +55,7 @@ public class ServiceControllerTests
         };
 
         configuration.Setup(x => x["ResourceEnvironmentName"]).Returns("test");
-        stubAuthService.Setup(x => x.GetStubSignInClaims(model)).ReturnsAsync(claimsPrincipal);
+        stubAuthService.Setup(x => x.GetStubSignInClaims(model)).ReturnsAsync(new StubSignInResult { Principal = claimsPrincipal });
         
         var httpContext = new DefaultHttpContext();
         
