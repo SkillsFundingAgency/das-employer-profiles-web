@@ -91,11 +91,16 @@ public class ServiceController(
 
         logger.LogWarning("ServiceController. StubAuthenticationViewModel: {Model}", JsonConvert.SerializeObject(model));
 
-        var claims = await stubAuthenticationService.GetStubSignInClaims(model);
+        var result = await stubAuthenticationService.GetStubSignInClaims(model);
+
+        if (result.ResponseHandled)
+        {
+            return new EmptyResult();
+        }
 
         await HttpContext.SignInAsync(
             CookieAuthenticationDefaults.AuthenticationScheme,
-            claims,
+            result.Principal,
             new AuthenticationProperties()
         );
 
